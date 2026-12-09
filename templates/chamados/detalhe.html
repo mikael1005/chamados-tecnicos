@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Chamado #{{ chamado.id }}{% endblock %}
+{% block conteudo %}
+<h1>Chamado #{{ chamado.id }} — {{ chamado.titulo }}</h1>
+<table>
+    <tr><th>Status</th><td>{{ chamado.get_status_display }}</td></tr>
+    <tr><th>Prioridade</th><td>{{ chamado.get_prioridade_display }}</td></tr>
+    <tr><th>Setor</th><td>{{ chamado.setor }}</td></tr>
+    <tr><th>Solicitante</th><td>{{ chamado.solicitante.get_full_name|default:chamado.solicitante.username }}</td></tr>
+    <tr><th>Técnico responsável</th><td>{{ chamado.tecnico.get_full_name|default:"Ninguém ainda" }}</td></tr>
+    <tr><th>Aberto em</th><td>{{ chamado.criado_em|date:"d/m/Y H:i" }}</td></tr>
+    <tr><th>Encerrado em</th><td>{{ chamado.encerrado_em|date:"d/m/Y H:i"|default:"-" }}</td></tr>
+    <tr><th>Descrição</th><td>{{ chamado.descricao|linebreaksbr }}</td></tr>
+    <tr><th>Solução</th><td>{{ chamado.solucao|default:"-"|linebreaksbr }}</td></tr>
+</table>
+<p>
+{% if user.perfil.tipo == "tecnico" or user.perfil.tipo == "gestor" %}
+    {% if chamado.status == "A" %}
+    <form method="post" action="{% url 'assumir_chamado' chamado.id %}" style="display:inline">
+        {% csrf_token %}<button type="submit" class="botao">Assumir chamado</button>
+    </form>
+    {% endif %}
+    <a class="botao" href="{% url 'atender_chamado' chamado.id %}">Atender / encerrar</a>
+{% endif %}
+    <a href="{% url 'lista_chamados' %}">Voltar para a lista</a>
+</p>
+{% endblock %}

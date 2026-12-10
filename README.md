@@ -48,28 +48,39 @@ Senha de todos: `senai123`
 
 ## Demanda 01 — Mapa da arquitetura
 
-**Responsável:** _escreva seu nome aqui_
+**Responsável:** _Mikael Gomes Rodrigues_
 
 ### 1. Apps do projeto
 
 | App | O que ela guarda ou faz |
 |---|---|
-| `empresa` | |
-| `contas` | |
-| `chamados` | |
+| `empresa` | Onde se encontram as informações da empresa e dos setores. |
+| `contas` | Onde se encontram as contas dos usuários e suas permissões de acesso. |
+| `chamados` | Onde se encontra todas as configurações e rotas do aplicativo chamados |
 
 ### 2. Caminho de cada página
 
 | Página (URL) | Arquivo de URLs | Função na view | Model(s) usados | Template |
 |---|---|---|---|---|
-| `/chamados/` | | | | |
-| `/chamados/novo/` | | | | |
-| `/` (painel) | | | | |
-| `/chamados/<id>/` | | | | |
+| `/chamados/` | chamados/urls.py | lista_chamados | Chamado | templates/chamados/lista.html |
+| `/chamados/novo/` | chamados/urls.py | novo_chamado | Chamado | templates/chamados/novo.html |
+| `/` (painel) | config/urls.py | painel | Chamado | templates/chamados/painel.html |
+| `/chamados/<id>/` |chamados/urls.py|detalhe_chamado| Chamado | templates/chamados/detalhe.html |
 
 ### 3. Perguntas
 
 1. Qual arquivo diz ao Django que as apps `empresa`, `contas` e `chamados` fazem parte do projeto?
+
+   O arquivo config/settings.py, dentro dE config INSTALLED_APPS lá deve constar os nomes dos três arquivos.
+
 2. Por que o model `Chamado` tem dois campos ligados ao model `User` (`solicitante` e `tecnico`)?
+
+   Porque um campo mostra quem abriu o chamado e o outro mostra o técnico responsável pelo atendimento do chamado.
+
 3. Em qual arquivo fica o cabeçalho azul que aparece em todas as páginas?
+
+   No arquivo de template base, templates/base.html.
+
 4. Você percebeu algo estranho no sistema enquanto navegava? Anote aqui (vamos usar na próxima aula).
+
+   Quando entramos como tecnico lá nos chamados não estava aparecendo o nome do tecnico mais sim do solicitante. Quando entramos como gestor e iamos em um chamado já encerrado não estava aparecendo a data que foi finalizada aquele chamado.
